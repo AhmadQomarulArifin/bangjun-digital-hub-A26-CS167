@@ -12,3 +12,14 @@ Kedai Bangjun membuang nota transaksi harian sehingga tidak memiliki riwayat pen
 
 ## 3. Kesepakatan Format Data Lintas Tim
 Kolom data disepakati bersama tim Full-Stack dan Gen AI: `tanggal`, `hari`, `nama_menu`, `kategori`, `jumlah_terjual`, `harga_satuan`, `total_omzet`, `estimasi_modal`, `ayam_terpakai_kg`, dan `beras_terpakai_kg`.
+
+## 4. Perbandingan Performa Model *Forecasting*
+Evaluasi dilakukan menggunakan 20% data uji terakhir (*out-of-sample*) dengan metrik MAE (*Mean Absolute Error*) dan RMSE (*Root Mean Squared Error*):
+
+| Target Bahan Baku | Model 1: Linear Regression | Model 2: Random Forest | Model Terpilih |
+| :--- | :--- | :--- | :--- |
+| **Daging Ayam (Kg)** | MAE: 0,674 kg \| RMSE: 0,799 kg | MAE: 0,704 kg \| RMSE: 0,864 kg | **Linear Regression** |
+| **Beras (Kg)** | MAE: 1,539 kg \| RMSE: 1,776 kg | MAE: 1,458 kg \| RMSE: 1,686 kg | **Random Forest** |
+
+**Keterbatasan Model:** Model dilatih menggunakan dataset sintetis 180 hari sehingga belum menangkap faktor eksternal mendadak seperti cuaca ekstrem atau acara kampus skala besar.
+
